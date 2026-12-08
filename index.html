@@ -1,21 +1,242 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SwiftyBet</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center;
-           justify-content: center; background: #0d1117; color: #e6edf3;
-           font-family: system-ui, sans-serif; }
-    h1 { font-size: 3rem; margin: 0; }
-    p { color: #8b949e; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftyBet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b0d;
+    color: #f5f5f5;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Navigation */
+
+nav {
+    height: 85px;
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #202024;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #e44b55;
+}
+
+.nav-right {
+    color: #77777e;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* Main */
+
+main {
+    min-height: calc(100vh - 155px);
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 35px;
+    display: flex;
+    align-items: center;
+}
+
+.content {
+    max-width: 750px;
+    padding: 70px 0;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e44b55;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+}
+
+.label::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    background: #e44b55;
+}
+
+h1 {
+    font-size: clamp(55px, 9vw, 105px);
+    font-weight: 900;
+    letter-spacing: -7px;
+    line-height: .95;
+}
+
+h1 span {
+    color: #e44b55;
+}
+
+.description {
+    margin-top: 30px;
+    color: #85858c;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 410px;
+}
+
+/* Bottom information */
+
+.bottom-info {
+    margin-top: 65px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-title {
+    color: #626269;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.info-value {
+    color: #eeeeef;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.divider {
+    width: 1px;
+    height: 32px;
+    background: #29292e;
+}
+
+/* Footer */
+
+footer {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 35px;
+    border-top: 1px solid #202024;
+    display: flex;
+    justify-content: space-between;
+    color: #55555c;
+    font-size: 11px;
+}
+
+footer span {
+    color: #e44b55;
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    nav {
+        padding: 0 22px;
+        height: 75px;
+    }
+
+    main {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        letter-spacing: -4px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .bottom-info {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    footer {
+        padding: 22px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div style="text-align:center">
-    <h1>SwiftyBet</h1>
-    <p>Coming soon</p>
-  </div>
+
+<nav>
+    <div class="logo">SWIFTY<span>BET</span></div>
+    <div class="nav-right">EST. 2026</div>
+</nav>
+
+<main>
+    <section class="content">
+
+        <div class="label">COMING SOON</div>
+
+        <h1>
+            SOMETHING<br>
+            <span>IS COMING.</span>
+        </h1>
+
+        <p class="description">
+            We're working behind the scenes.
+            SwiftyBet is currently in development.
+            More information will be available soon.
+        </p>
+
+        <div class="bottom-info">
+
+            <div class="info-item">
+                <div class="info-title">STATUS</div>
+                <div class="info-value">In Development</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="info-item">
+                <div class="info-title">LAUNCH</div>
+                <div class="info-value">Coming Soon</div>
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <div>© 2026 <span>SWIFTYBET</span></div>
+    <div>ALL RIGHTS RESERVED.</div>
+</footer>
+
 </body>
 </html>
