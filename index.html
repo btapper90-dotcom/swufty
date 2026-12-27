@@ -5,7 +5,352 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SwiftyBet.xyz — Rob Run Cheats</title>
   <meta name="description" content="Undetected Rob Run cheats: External, Internal and Emulator. Instant keys, 24/7 support." />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --bg: #0a0a12;
+  --bg-alt: #10101a;
+  --card: #14141f;
+  --card-hover: #1a1a28;
+  --border: #23233a;
+  --text: #e8e8f0;
+  --muted: #9a9ab0;
+  --accent: #a855f7;
+  --accent-dim: rgba(168, 85, 247, 0.12);
+  --accent-2: #c084fc;
+  --danger: #ff4d6d;
+  --radius: 14px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.container-narrow { max-width: 800px; }
+
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+h2 { font-size: 2rem; margin-bottom: 8px; }
+a { color: inherit; text-decoration: none; }
+
+.accent { color: var(--accent); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
+  font-family: inherit;
+}
+.btn-primary {
+  background: var(--accent); color: #1a0a20;
+}
+.btn-primary:hover { background: #c084fc; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(168,85,247,0.3); }
+.btn-ghost {
+  background: transparent; color: var(--text); border-color: var(--border);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10, 10, 18, 0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; }
+.logo-icon { color: var(--accent); font-size: 1.3rem; }
+.logo-accent { color: var(--accent); margin-left: 4px; }
+.nav { display: flex; gap: 28px; }
+.nav a { color: var(--muted); font-weight: 500; transition: color 0.2s; }
+.nav a:hover { color: var(--text); }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.cart-btn {
+  position: relative; background: var(--card); border: 1px solid var(--border);
+  color: var(--text); width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.cart-btn:hover { border-color: var(--accent); }
+.cart-count {
+  position: absolute; top: -6px; right: -6px; background: var(--accent); color: #1a0a20;
+  font-size: 0.7rem; font-weight: 700; min-width: 18px; height: 18px;
+  border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+}
+.cart-count.zero { display: none; }
+
+/* Hero */
+.hero {
+  position: relative; padding: 110px 0 90px; overflow: hidden;
+  background: radial-gradient(ellipse at top, rgba(0,255,136,0.08), transparent 60%);
+}
+.hero-inner { position: relative; z-index: 1; text-align: center; }
+.hero-badge {
+  display: inline-block; background: var(--accent-dim); color: var(--accent);
+  padding: 6px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
+  border: 1px solid rgba(0,255,136,0.25);
+}
+.hero h1 { font-size: 3.4rem; letter-spacing: -1px; margin-bottom: 20px; }
+.hero-sub { max-width: 640px; margin: 0 auto 32px; color: var(--muted); font-size: 1.15rem; }
+.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+.hero-stats { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+.stat-label { color: var(--muted); font-size: 0.9rem; }
+.hero-glow {
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 400px; background: radial-gradient(ellipse, rgba(168,85,247,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+/* Marquee */
+.marquee { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 16px 0; }
+.marquee-track { display: flex; gap: 48px; white-space: nowrap; animation: marquee 30s linear infinite; width: max-content; }
+.marquee-track span { color: var(--accent); font-weight: 700; font-size: 0.9rem; letter-spacing: 2px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Sections */
+.section { padding: 90px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+.section-head p { color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.filter {
+  background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  padding: 8px 18px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+  transition: all 0.2s; font-family: inherit;
+}
+.filter:hover { border-color: var(--accent); color: var(--text); }
+.filter.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+/* Product grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.product-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+.product-img {
+  height: 160px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1e1625, #0f0a15); font-size: 3rem; position: relative;
+  border-radius: 12px; overflow: hidden;
+}
+.product-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(0,0,0,0.6); color: var(--accent); padding: 4px 10px;
+  border-radius: 6px; font-size: 0.75rem; font-weight: 700; border: 1px solid rgba(0,255,136,0.3);
+}
+.product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.product-game { color: var(--muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.product-name { font-size: 1.15rem; font-weight: 700; margin: 4px 0 12px; }
+.product-features { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.feature-tag {
+  background: var(--bg-alt); border: 1px solid var(--border); color: var(--muted);
+  padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+}
+.product-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.product-price { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+.product-price small { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.product-actions { display: flex; gap: 8px; }
+.btn-small { padding: 8px 14px; font-size: 0.85rem; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.step-num { font-size: 2.5rem; font-weight: 800; color: var(--accent); opacity: 0.3; margin-bottom: 12px; }
+.step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+.step p { color: var(--muted); font-size: 0.95rem; }
+
+/* Status list */
+.status-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.status-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px;
+}
+.status-name { font-weight: 600; font-size: 0.95rem; }
+.status-game { color: var(--muted); font-size: 0.8rem; }
+.status-dot { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; }
+.status-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.status-dot.risk::before { background: #ffb347; box-shadow: 0 0 8px #ffb347; }
+.status-dot.down::before { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+/* Reviews */
+.rating-summary { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 16px; }
+.rating-num { font-size: 3rem; font-weight: 800; color: var(--accent); }
+.stars { color: #ffb347; font-size: 1.2rem; letter-spacing: 2px; }
+.rating-count { color: var(--muted); font-size: 0.9rem; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.review-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.review-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.review-user { font-weight: 700; font-size: 0.95rem; }
+.review-stars { color: #ffb347; font-size: 0.9rem; }
+.review-text { color: var(--muted); font-size: 0.95rem; }
+.review-meta { margin-top: 14px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.faq-q {
+  width: 100%; text-align: left; background: none; border: none; color: var(--text);
+  padding: 18px 22px; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.faq-q::after { content: "+"; font-size: 1.4rem; color: var(--accent); transition: transform 0.2s; }
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-a p { padding: 0 22px 18px; color: var(--muted); }
+.faq-item.open .faq-a { max-height: 300px; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); background: var(--bg-alt); padding: 60px 0 30px; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand p { color: var(--muted); margin-top: 12px; max-width: 280px; }
+.footer-col h4 { margin-bottom: 14px; font-size: 0.95rem; }
+.footer-col a { display: block; color: var(--muted); margin-bottom: 8px; font-size: 0.9rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+/* Overlay */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.overlay.show { opacity: 1; pointer-events: auto; }
+
+/* Cart drawer */
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 400px; max-width: 90vw;
+  background: var(--bg-alt); border-left: 1px solid var(--border); z-index: 300;
+  transform: translateX(100%); transition: transform 0.3s ease;
+  display: flex; flex-direction: column;
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.cart-head h3 { font-size: 1.2rem; }
+.icon-btn { background: none; border: none; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+.icon-btn:hover { color: var(--text); }
+.cart-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.cart-empty { text-align: center; color: var(--muted); padding: 60px 20px; }
+.cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 700; font-size: 0.95rem; }
+.cart-item-plan { color: var(--muted); font-size: 0.82rem; }
+.cart-item-price { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
+.cart-item-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
+.cart-item-remove:hover { color: var(--danger); }
+.cart-foot { padding: 20px 24px; border-top: 1px solid var(--border); }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
+.cart-total span:last-child { color: var(--accent); }
+
+/* Modals */
+.modal {
+  position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal.show { opacity: 1; pointer-events: auto; }
+.modal-card {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 32px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  position: relative; box-shadow: var(--shadow);
+}
+.modal-wide { max-width: 720px; }
+.modal-close { position: absolute; top: 16px; right: 16px; }
+.modal-head h3 { font-size: 1.4rem; margin-bottom: 6px; }
+.modal-sub { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+/* Product modal */
+.pm-grid { display: grid; grid-template-columns: 200px 1fr; gap: 28px; }
+.pm-img { height: 200px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: linear-gradient(135deg, #1e1625, #0f0a15); overflow: hidden; }
+.pm-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.pm-game { color: var(--muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.pm-name { font-size: 1.6rem; font-weight: 800; margin: 6px 0 12px; }
+.pm-status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; }
+.pm-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.pm-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.pm-desc { color: var(--muted); margin-bottom: 24px; }
+.pm-info { margin-bottom: 20px; }
+.pm-info h4 { font-size: 0.95rem; margin-bottom: 8px; }
+.pm-info ul { list-style: none; }
+.pm-info li { position: relative; padding-left: 18px; color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+.pm-info li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+.pm-plans { display: flex; gap: 10px; margin-bottom: 24px; }
+.plan-btn {
+  flex: 1; background: var(--card); border: 2px solid var(--border); color: var(--text);
+  padding: 12px; border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.2s; font-family: inherit;
+}
+.plan-btn .plan-name { font-weight: 700; font-size: 0.9rem; display: block; }
+.plan-btn .plan-price { font-size: 1.1rem; font-weight: 800; color: var(--accent); display: block; margin-top: 4px; }
+.plan-btn .plan-per { font-size: 0.75rem; color: var(--muted); }
+.plan-btn.active { border-color: var(--accent); background: var(--accent-dim); }
+.plan-btn:hover { border-color: var(--accent); }
+
+/* Forms */
+.form { display: flex; flex-direction: column; gap: 12px; }
+.form input, .form select {
+  background: var(--card); border: 1px solid var(--border); color: var(--text);
+  padding: 12px 16px; border-radius: 10px; font-size: 1rem; font-family: inherit; width: 100%;
+}
+.form input:focus, .form select:focus { outline: none; border-color: var(--accent); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Checkout */
+.checkout-summary { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+.checkout-item { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.92rem; }
+.checkout-item span:last-child { color: var(--accent); font-weight: 600; }
+.checkout-total { display: flex; justify-content: space-between; padding-top: 12px; margin-top: 10px; border-top: 1px solid var(--border); font-weight: 700; font-size: 1.1rem; }
+.checkout-total span:last-child { color: var(--accent); }
+.pay-methods { display: flex; gap: 10px; margin: 16px 0; }
+.pay-method {
+  flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  padding: 10px; border-radius: 10px; cursor: pointer; text-align: center; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; font-family: inherit;
+}
+.pay-method.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.crypto-note { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: #c4b5fd; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 16px; }
+.success-box { text-align: center; padding: 20px 0; }
+.success-icon { font-size: 3.5rem; color: var(--accent); margin-bottom: 12px; }
+.success-box h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.success-box p { color: var(--muted); margin-bottom: 16px; }
+.key-box {
+  background: var(--bg); border: 1px dashed var(--accent); border-radius: 10px;
+  padding: 14px; font-family: monospace; font-size: 1rem; color: var(--accent);
+  word-break: break-all; margin-bottom: 16px; text-align: center;
+}
+.order-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 16px; }
+.order-card h4 { margin-bottom: 10px; font-size: 1rem; }
+.order-key { background: var(--bg); border: 1px dashed var(--accent); border-radius: 8px; padding: 10px; font-family: monospace; color: var(--accent); word-break: break-all; font-size: 0.9rem; margin: 8px 0; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--card); border: 1px solid var(--accent); color: var(--text);
+  padding: 12px 24px; border-radius: 10px; font-weight: 600; z-index: 500;
+  transition: transform 0.3s ease; box-shadow: var(--shadow);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { gap: 24px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .pm-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .header-actions .btn-ghost { display: none; }
+}
+  </style>
 </head>
 <body>
   <!-- Header -->
@@ -204,6 +549,547 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+// ---- Product data ----
+const PRODUCTS = [
+  {
+    id: "robrun-external",
+    game: "Rob Run",
+    name: "Rob Run External",
+    emoji: "🏃",
+    image: "external.jpg",
+    status: "safe",
+    statusLabel: "Undetected",
+    features: ["Aimbot", "Silent aim", "Player ESP", "Loot ESP", "Radar", "Stream-proof"],
+    desc: "External Rob Run cheat with aimbot, silent aim, player and loot ESP, and a built-in radar. Stream-proof.",
+    plans: [
+      { key: "day1", label: "1 Day", price: 5.99, per: "" },
+      { key: "day7", label: "7 Days", price: 27.99, per: "" },
+      { key: "day30", label: "30 Days", price: 34.99, per: "" },
+    ],
+    infoImage: "capabilities.png",
+    info: [
+      {
+        title: "System Requirements",
+        items: [
+          "CPU: AES instruction set support",
+          "BIOS: SVM / VT-X enabled",
+          "BIOS: Secure Boot disabled",
+          "Hyper-V: enabled (both AMD and INTEL)",
+          "Firmware: UEFI mode",
+          "Disk format: GPT",
+          "RAM: 16GB",
+          "CPU Compatibility: INTEL + AMD",
+          "OS: Windows 10-11 (versions 21H2-25H2)",
+        ],
+      },
+    ],
+    info: [
+      {
+        title: "System Requirements",
+        items: [
+          "CPU: AES instruction set support",
+          "BIOS: SVM / VT-X enabled",
+          "BIOS: Secure Boot disabled",
+          "Hyper-V: enabled (both AMD and INTEL)",
+          "Firmware: UEFI mode",
+          "Disk format: GPT",
+          "RAM: 16GB",
+          "CPU Compatibility: INTEL + AMD",
+          "OS: Windows 10-11 (versions 21H2-25H2)",
+        ],
+      },
+    ],
+    sales: "0 sold",
+  },
+  {
+    id: "robrun-internal",
+    game: "Rob Run",
+    name: "Rob Run Internal",
+    emoji: "🖥️",
+    image: "internal.jpg",
+    status: "safe",
+    statusLabel: "Undetected",
+    features: ["Internal", "Aimbot", "ESP"],
+    desc: "Internal Rob Run cheat injected into the game process for the lowest detection risk. Full aimbot and ESP suite.",
+    plans: [
+      { key: "day1", label: "1 Day", price: 5.99, per: "" },
+      { key: "day3", label: "3 Days", price: 9.99, per: "" },
+      { key: "day7", label: "7 Days", price: 14.99, per: "" },
+      { key: "day30", label: "30 Days", price: 29.99, per: "" },
+      { key: "lifetime", label: "Lifetime", price: 139.99, per: "" },
+    ],
+    infoImage: "capabilities.png",
+    info: [
+      {
+        title: "PC requirements",
+        items: [
+          "Microsoft Visual C++ Redistributable installed.",
+          "DirectX Runtime installed.",
+          "CPU virtualization enabled (Intel VT-x or AMD SVM).",
+        ],
+      },
+    ],
+    sales: "0 sold",
+  },
+  {
+    id: "robrun-emulator",
+    game: "Rob Run",
+    name: "Rob Run Emulator",
+    emoji: "🕹️",
+    image: "emulator.jpg",
+    status: "safe",
+    statusLabel: "Undetected",
+    features: ["Emulator", "Aimbot", "ESP", "Stream-proof"],
+    desc: "Rob Run emulator cheat for Robrun. Note: This product is not instant delivery.",
+    plans: [
+      { key: "d3", label: "3 Days", price: 9.99, per: "" },
+      { key: "week", label: "1 Week", price: 14.99, per: "" },
+      { key: "month", label: "1 Month", price: 29.99, per: "" },
+      { key: "lifetime", label: "Lifetime", price: 99.99, per: "" },
+    ],
+    info: [
+      {
+        title: "Included Capabilities & Telemetry",
+        items: [
+          "Includes Paid Internal Rob Run Cheat FREE",
+          "Clean runtime bypass & heartbeat emulation for Rob Run",
+          "Multi-profile config manager with cloud sync",
+          "Silent background loader with auto-update stream",
+          "Instant Customer Panel redemption & build download",
+        ],
+      },
+      {
+        title: "System Requirements",
+        items: [
+          "Windows 10 & Windows 11 (64-bit)",
+          "Intel & AMD processors supported",
+          "4 GB available system RAM",
+        ],
+      },
+    ],
+    sales: "0 sold",
+  },
+  {
+    id: "fresh-fa-steam-account",
+    game: "Steam",
+    name: "Fresh FA Steam account",
+    emoji: "🔑",
+    image: "steam.jpg",
+    status: "safe",
+    statusLabel: "Undetected",
+    features: ["Full Access", "Fresh account", "Email access", "Instant delivery"],
+    desc: "Freshly registered full-access Steam account with email access. Delivered instantly by email with login credentials.",
+    plans: [
+      { key: "acct1", label: "1 Account", price: 0.99, per: "" },
+      { key: "acct5", label: "5 Accounts", price: 3.99, per: "" },
+      { key: "acct10", label: "10 Accounts", price: 6.99, per: "" },
+    ],
+    cardSuffix: " /acct",
+    sales: "0 sold",
+  },
+];
+
+const FAQS = [
+  { q: "How fast is delivery?", a: "Keys are delivered instantly after payment is confirmed. You will receive your licence key by email, and it's also saved under \"Find my order\"." },
+  { q: "What payment methods are accepted?", a: "You can pay by card or crypto at checkout. Crypto payments get an automatic 10% discount." },
+  { q: "Is it detected?", a: "Every product page shows the live detection status. We update the moment patches drop." },
+  { q: "What if it stops working?", a: "If a product is detected we push an update or refund affected time. Open a ticket on Discord (https://discord.gg/qePdjUz9J) and we'll sort it." },
+  { q: "Do I need to disable antivirus?", a: "Yes — most anti-cheats flag cheat files as false positives. Add an exclusion for the cheat folder before running." },
+  { q: "Can I get a refund?", a: "Refunds are handled case-by-case for undetected products that fail within 24 hours of purchase." },
+];
+
+// ---- State ----
+const cart = JSON.parse(localStorage.getItem("swiftybet_cart") || "[]");
+let activeFilter = "all";
+let selectedPlan = "month";
+let selectedProduct = null;
+
+const PLANS = [
+  { key: "day", label: "Day", per: "/day" },
+  { key: "week", label: "Week", per: "/week" },
+  { key: "month", label: "Month", per: "/mo" },
+];
+
+function productPlans(p) {
+  if (p.plans) return p.plans;
+  return PLANS.map((pl) => ({ ...pl, price: p.prices[pl.key] }));
+}
+
+// ---- Helpers ----
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+const money = (n) => `$${n.toFixed(2)}`;
+const fmt = (n) => n.toFixed(2);
+
+function genKey() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let part = "";
+  for (let i = 0; i < 5; i++) part += chars[Math.floor(Math.random() * chars.length)];
+  return `NXS-${part}-${part}`;
+}
+
+function genOrderId() {
+  return "NX-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+}
+
+function toast(msg) {
+  let t = $(".toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.className = "toast";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// ---- Render products ----
+function renderFilters() {
+  const games = [...new Set(PRODUCTS.map((p) => p.game))];
+  const container = $("#filters");
+  container.innerHTML = `<button class="filter active" data-game="all">All</button>` +
+    games.map((g) => `<button class="filter" data-game="${g}">${g}</button>`).join("");
+  container.querySelectorAll(".filter").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      container.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.game;
+      renderProducts();
+    });
+  });
+}
+
+function statusClass(s) {
+  return s === "safe" ? "" : s;
+}
+
+function renderProducts() {
+  const grid = $("#productGrid");
+  const list = PRODUCTS.filter((p) => activeFilter === "all" || p.game === activeFilter);
+  grid.innerHTML = list.map((p) => {
+    const plans = productPlans(p);
+    const head = p.plans ? plans[0] : plans.find((pl) => pl.key === "month");
+    const imgHtml = p.image ? `<img src="${p.image}" alt="${p.name}" />` : p.emoji;
+    return `
+    <div class="product-card">
+      <div class="product-img">${imgHtml}<span class="product-badge">${p.statusLabel}</span></div>
+      <div class="product-body">
+        <span class="product-game">${p.game}</span>
+        <h3 class="product-name">${p.name}</h3>
+        <div class="product-features">${p.features.map((f) => `<span class="feature-tag">${f}</span>`).join("")}</div>
+        <div class="product-foot">
+          <div class="product-price">${money(head.price)}<small>${p.cardSuffix || (p.plans ? "" : " /mo")}</small></div>
+          <div class="product-actions">
+            <button class="btn btn-ghost btn-small" onclick="openProduct('${p.id}')">Details</button>
+            <button class="btn btn-primary btn-small" onclick="addToCart('${p.id}','${head.key}')">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `; }).join("");
+}
+
+// ---- Status list ----
+function renderStatus() {
+  const list = $("#statusList");
+  list.innerHTML = PRODUCTS.map((p) => `
+    <div class="status-item">
+      <div>
+        <div class="status-name">${p.name}</div>
+        <div class="status-game">${p.game} Cheats</div>
+      </div>
+      <span class="status-dot ${statusClass(p.status)}">${p.statusLabel}</span>
+    </div>
+  `).join("");
+}
+
+// ---- FAQ ----
+function renderFaq() {
+  const list = $("#faqList");
+  list.innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item ${i === 0 ? "open" : ""}">
+      <button class="faq-q">${f.q}</button>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>
+  `).join("");
+  list.querySelectorAll(".faq-item").forEach((item) => {
+    item.querySelector(".faq-q").addEventListener("click", () => {
+      item.classList.toggle("open");
+    });
+  });
+}
+
+// ---- Cart ----
+function saveCart() { localStorage.setItem("swiftybet_cart", JSON.stringify(cart)); }
+
+function cartCount() { return cart.reduce((n, i) => n + i.qty, 0); }
+
+function cartTotal() { return cart.reduce((n, i) => n + i.price * i.qty, 0); }
+
+function updateCartUI() {
+  $("#cartCount").textContent = cartCount();
+  $("#cartCount").classList.toggle("zero", cartCount() === 0);
+  renderCart();
+}
+
+function addToCart(productId, planKey = "month") {
+  const p = PRODUCTS.find((x) => x.id === productId);
+  if (!p) return;
+  const plans = productPlans(p);
+  const plan = plans.find((pl) => pl.key === planKey) || plans[plans.length - 1];
+
+  // Clear cart and add single item
+  cart.length = 0;
+  cart.push({ id: productId, plan: plan.label, qty: 1, price: plan.price, name: p.name, game: p.game });
+  saveCart();
+  updateCartUI();
+  toast(`${p.name} (${plan.label}) added to cart`);
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  updateCartUI();
+}
+
+function renderCart() {
+  const body = $("#cartBody");
+  const foot = $("#cartFoot");
+  if (cart.length === 0) {
+    body.innerHTML = `<div class="cart-empty">Your cart is empty.<br/>Pick a product from the store.</div>`;
+    foot.style.display = "none";
+    return;
+  }
+  foot.style.display = "";
+  body.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-plan">${item.game} · ${item.plan} × ${item.qty}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <span class="cart-item-price">${money(item.price * item.qty)}</span>
+        <button class="cart-item-remove" onclick="removeFromCart(${i})">Remove</button>
+      </div>
+    </div>
+  `).join("");
+  $("#cartTotal").textContent = money(cartTotal());
+}
+
+// ---- Product modal ----
+window.openProduct = function (id) {
+  const p = PRODUCTS.find((x) => x.id === id);
+  if (!p) return;
+  selectedProduct = p;
+  selectedPlan = "month";
+  renderProductModal();
+  openModal("#productModal");
+};
+
+function renderProductModal() {
+  const p = selectedProduct;
+  const body = $("#productModalBody");
+  const plans = productPlans(p);
+  const sel = plans.find((pl) => pl.key === selectedPlan) || plans.find((pl) => pl.key === "month") || plans[0];
+  body.innerHTML = `
+    <div class="pm-grid">
+      <div class="pm-img">${p.image ? `<img src="${p.image}" alt="${p.name}" />` : p.emoji}</div>
+      <div>
+        <span class="pm-game">${p.game}</span>
+        <h3 class="pm-name">${p.name}</h3>
+        <div class="pm-status">${p.statusLabel}</div>
+        <div class="pm-features">${p.features.map((f) => `<span class="feature-tag">${f}</span>`).join("")}</div>
+        <p class="pm-desc">${p.desc}</p>
+        ${p.info ? p.info.map((s) => `
+          <div class="pm-info">
+            <h4>${s.title}</h4>
+            <ul>${s.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+          </div>
+        `).join("") : ""}
+        ${p.infoImage ? `<img src="${p.infoImage}" alt="Capabilities" style="width:100%;border-radius:12px;margin-top:20px;" />` : ""}
+        <div class="pm-plans">
+          ${plans.map((pl) => `
+            <button class="plan-btn ${sel.key === pl.key ? "active" : ""}" onclick="selectPlan('${pl.key}')">
+              <span class="plan-name">${pl.label}</span>
+              <span class="plan-price">${money(pl.price)}</span>
+              <span class="plan-per">${pl.per}</span>
+            </button>
+          `).join("")}
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addToCart('${p.id}','${sel.key}'); closeModal('#productModal')">
+          Add to cart — ${money(sel.price)}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+window.selectPlan = function (key) {
+  selectedPlan = key;
+  renderProductModal();
+};
+
+// ---- Checkout ----
+let payMethod = "card";
+
+function openCheckout() {
+  if (cart.length === 0) { toast("Your cart is empty"); return; }
+  closeCart();
+  renderCheckout();
+  openModal("#checkoutModal");
+}
+
+function renderCheckout() {
+  const body = $("#checkoutBody");
+  body.innerHTML = `
+    <div class="modal-head"><h3>Checkout</h3></div>
+    <p class="modal-sub">Pay by card or crypto. Keys are emailed instantly.</p>
+    <div class="checkout-summary">
+      ${cart.map((i) => `<div class="checkout-item"><span>${i.name} · ${i.plan} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join("")}
+      <div class="checkout-total"><span>Total</span><span>${money(cartTotal())}</span></div>
+    </div>
+    <form id="checkoutForm" class="form">
+      <div class="form-row">
+        <input type="text" id="coName" placeholder="Full name" required />
+        <input type="email" id="coEmail" placeholder="Email (key will be sent here)" required />
+      </div>
+      <div class="pay-methods">
+        <button type="button" class="pay-method ${payMethod === "card" ? "active" : ""}" onclick="setPay('card')">💳 Card</button>
+        <button type="button" class="pay-method ${payMethod === "crypto" ? "active" : ""}" onclick="setPay('crypto')">₿ Crypto</button>
+      </div>
+      ${payMethod === "crypto" ? `<div class="crypto-note">Pay with BTC, ETH or LTC. 10% discount applied at checkout. You'll receive payment instructions by email.</div>` : ""}
+      <button type="submit" class="btn btn-primary btn-block" id="payBtn">Pay ${money(cartTotal())}</button>
+    </form>
+  `;
+  $("#checkoutForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    processOrder();
+  });
+}
+
+window.setPay = function (method) {
+  payMethod = method;
+  renderCheckout();
+};
+
+function processOrder() {
+  const btn = $("#payBtn");
+  btn.disabled = true;
+  btn.textContent = "Redirecting to payment…";
+
+  const stripeLinks = {
+    0.99: "https://buy.stripe.com/6oU3cn0SW7ZYeLF2GE8EM0w",
+    3.99: "https://buy.stripe.com/bJecMX8lo7ZYcDxgxu8EM0x",
+    5.99: "https://buy.stripe.com/7sY5kv1X0fsq8nhche8EM0o",
+    6.99: "https://buy.stripe.com/dRm5kvcBEdki471a968EM0y",
+    9.99: "https://buy.stripe.com/aFa6oz458cgebzt6WU8EM0r",
+    14.99: "https://buy.stripe.com/aFafZ9atw5RQ8nh2GE8EM0s",
+    27.99: "https://buy.stripe.com/cNi3cnatw3JIgTN4OM8EM0p",
+    29.99: "https://buy.stripe.com/7sYdR1fNQ3JIavpgxu8EM0t",
+    34.99: "https://buy.stripe.com/dRm00bfNQ1BA4713KI8EM0q",
+    99.99: "https://buy.stripe.com/fZudR1fNQ0xw1YT6WU8EM0v",
+    139.99: "https://buy.stripe.com/7sY7sD0SW0xw471gxu8EM0u",
+  };
+
+  const total = cartTotal();
+  const stripeUrl = stripeLinks[total];
+
+  if (stripeUrl) {
+    setTimeout(() => {
+      window.location.href = stripeUrl;
+    }, 500);
+  } else {
+    btn.disabled = false;
+    btn.textContent = "Pay " + money(total);
+    toast("No payment link available for this amount. Please contact support.");
+  }
+}
+
+function renderOrderSuccess(order) {
+  const body = $("#checkoutBody");
+  body.innerHTML = `
+    <div class="success-box">
+      <div class="success-icon">✓</div>
+      <h3>Order confirmed</h3>
+      <p>Your keys have been sent to <strong>${order.email}</strong>.<br/>Order ID: <strong>${order.id}</strong></p>
+      ${order.items.map((i) => `
+        <div class="order-card">
+          <h4>${i.name} · ${i.plan}</h4>
+          <div class="order-key">${i.key}</div>
+        </div>
+      `).join("")}
+      <button class="btn btn-primary btn-block" onclick="closeModal('#checkoutModal')">Done</button>
+    </div>
+  `;
+}
+
+// ---- Order lookup ----
+function openLookup() { openModal("#lookupModal"); }
+
+function lookupOrder(query) {
+  const orders = JSON.parse(localStorage.getItem("swiftybet_orders") || "[]");
+  const q = query.trim().toLowerCase();
+  const order = orders.find((o) => o.id.toLowerCase() === q || o.email.toLowerCase() === q);
+  const result = $("#lookupResult");
+  if (!order) {
+    result.innerHTML = `<p class="modal-sub" style="margin-top:16px;color:var(--danger)">No order found for "${query}". Check the ID or email and try again.</p>`;
+    return;
+  }
+  result.innerHTML = `
+    <div class="order-card">
+      <h4>Order ${order.id} — ${money(order.total)}</h4>
+      <p class="modal-sub" style="margin:0 0 10px">${new Date(order.date).toLocaleString()} · ${order.email}</p>
+      ${order.items.map((i) => `
+        <div style="margin-bottom:12px">
+          <div style="font-weight:700;font-size:0.9rem">${i.name} · ${i.plan}</div>
+          <div class="order-key">${i.key}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+// ---- Modal helpers ----
+function openModal(sel) {
+  $(sel).classList.add("show");
+  $("#overlay").classList.add("show");
+}
+function closeModal(sel) {
+  $(sel).classList.remove("show");
+  $("#overlay").classList.remove("show");
+}
+function closeCart() { $("#cartDrawer").classList.remove("open"); $("#overlay").classList.remove("show"); }
+
+// ---- Wire up ----
+$("#cartBtn").addEventListener("click", () => {
+  $("#cartDrawer").classList.add("open");
+  $("#overlay").classList.add("show");
+});
+$("#closeCart").addEventListener("click", closeCart);
+$("#checkoutBtn").addEventListener("click", openCheckout);
+$("#orderLookupBtn").addEventListener("click", openLookup);
+$("#closeProduct").addEventListener("click", () => closeModal("#productModal"));
+$("#closeCheckout").addEventListener("click", () => closeModal("#checkoutModal"));
+$("#closeLookup").addEventListener("click", () => closeModal("#lookupModal"));
+$("#overlay").addEventListener("click", () => {
+  closeModal("#productModal");
+  closeModal("#checkoutModal");
+  closeModal("#lookupModal");
+  closeCart();
+});
+$("#lookupForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  lookupOrder($("#lookupInput").value);
+});
+
+// Init
+renderFilters();
+renderProducts();
+renderStatus();
+renderFaq();
+updateCartUI();
+  </script>
 </body>
 </html>
